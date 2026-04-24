@@ -1,0 +1,68 @@
+<%= form_with model: quote, class: "bg-white border border-gray-300 rounded-lg p-6" do |f| %>
+  <%= render "shared/error_messages", resource: quote %>
+
+  <div class="mb-6">
+    <%= f.label :customer_name, "Your Name *", class: "block text-sm font-medium text-gray-700 mb-2" %>
+    <%= f.text_field :customer_name, required: true, class: "w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" %>
+  </div>
+
+  <div class="grid grid-cols-2 gap-4 mb-6">
+    <div>
+      <%= f.label :customer_email, "Email *", class: "block text-sm font-medium text-gray-700 mb-2" %>
+      <%= f.email_field :customer_email, required: true, class: "w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" %>
+    </div>
+
+    <div>
+      <%= f.label :customer_phone, "Phone *", class: "block text-sm font-medium text-gray-700 mb-2" %>
+      <%= f.telephone_field :customer_phone, required: true, class: "w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" %>
+    </div>
+  </div>
+
+  <div class="mb-6">
+    <%= f.label :material_description, "What material do you need? *", class: "block text-sm font-medium text-gray-700 mb-2" %>
+    <%= f.text_area :material_description,
+      required: true,
+      rows: 3,
+      placeholder: "e.g., Structural Steel Beams, Grade A",
+      class: "w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" %>
+  </div>
+
+  <div class="grid grid-cols-2 gap-4 mb-6">
+    <div>
+      <%= f.label :quantity, "Quantity *", class: "block text-sm font-medium text-gray-700 mb-2" %>
+      <%= f.number_field :quantity, required: true, min: 1, class: "w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" %>
+    </div>
+
+    <div>
+      <%= f.label :unit, "Unit *", class: "block text-sm font-medium text-gray-700 mb-2" %>
+      <%= f.text_field :unit,
+        required: true,
+        placeholder: "e.g., Metric Tons, Sheets, Cubic Meters",
+        class: "w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" %>
+    </div>
+  </div>
+
+  <div class="mb-8">
+    <%= f.label :delivery_location, "Delivery Location *", class: "block text-sm font-medium text-gray-700 mb-2" %>
+    <%= f.text_area :delivery_location,
+      required: true,
+      rows: 2,
+      placeholder: "City, State, or full address",
+      class: "w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" %>
+  </div>
+
+  <div class="mb-8 rounded border border-blue-200 bg-blue-50 p-4">
+    <label class="flex items-start">
+      <%= f.check_box :share_contact_info, class: "mt-1 mr-3 h-4 w-4 rounded border border-gray-300 focus:ring-2 focus:ring-blue-500" %>
+      <span class="text-sm">
+        <strong>Share my contact details with suppliers?</strong>
+        <span class="mt-1 block text-gray-600">If checked, suppliers will see your email and phone number so they can reach out directly with questions. If unchecked, they'll submit bids without your contact info.</span>
+      </span>
+    </label>
+  </div>
+
+  <div class="flex gap-4">
+    <%= f.submit "Submit Quote Request", class: "flex-1 rounded bg-blue-600 px-6 py-2 font-medium text-white hover:bg-blue-700" %>
+    <%= link_to "Cancel", quotes_path, class: "flex-1 rounded border border-gray-300 px-6 py-2 text-center text-gray-700 hover:bg-gray-50" %>
+  </div>
+<% end %>

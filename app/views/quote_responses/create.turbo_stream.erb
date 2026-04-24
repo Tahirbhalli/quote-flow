@@ -1,0 +1,15 @@
+<%= turbo_stream.replace "flash", partial: "shared/flash" %>
+
+<% if @saved %>
+  <%= turbo_stream.update "quote_responses" do %>
+    <%= render "quotes/responses_section",
+      quote: @quote,
+      quote_responses: @quote_responses,
+      best_quote: @best_quote,
+      sort_by: @sort_by %>
+  <% end %>
+<% end %>
+
+<%= turbo_stream.update "quote_response_form" do %>
+  <%= render "quote_responses/form", quote: @quote, quote_response: @quote_response, sort_by: @sort_by %>
+<% end %>

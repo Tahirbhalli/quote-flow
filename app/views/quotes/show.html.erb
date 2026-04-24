@@ -1,0 +1,61 @@
+<div class="container mx-auto px-4 py-8">
+  <%= link_to "← Back to Quotes", quotes_path, class: "text-blue-600 hover:text-blue-800 mb-6 inline-block" %>
+
+  <!-- Quote Details -->
+  <div class="bg-white border border-gray-300 rounded-lg p-6 mb-8">
+    <h1 class="text-3xl font-bold mb-4"><%= @quote.material_description %></h1>
+    
+    <div class="grid grid-cols-3 gap-4 mb-6">
+      <div class="bg-gray-50 p-4 rounded">
+        <div class="text-sm text-gray-600 mb-1">Quantity</div>
+        <div class="text-2xl font-bold"><%= @quote.quantity %> <%= @quote.unit %></div>
+      </div>
+      <div class="bg-gray-50 p-4 rounded">
+        <div class="text-sm text-gray-600 mb-1">Delivery Location</div>
+        <div class="font-medium"><%= @quote.delivery_location %></div>
+      </div>
+      <div class="bg-gray-50 p-4 rounded">
+        <div class="text-sm text-gray-600 mb-1">Created</div>
+        <div class="font-medium"><%= l(@quote.created_at.to_date, format: :long) %></div>
+      </div>
+    </div>
+
+    <div class="border-t pt-4">
+      <h3 class="font-semibold mb-3">Customer Information</h3>
+      <% if @quote.share_contact_info %>
+        <div class="grid grid-cols-3 gap-4 text-sm">
+          <div>
+            <span class="text-gray-600">Name:</span>
+            <p class="font-medium"><%= @quote.customer_name %></p>
+          </div>
+          <div>
+            <span class="text-gray-600">Email:</span>
+            <p class="font-medium"><%= link_to @quote.customer_email, "mailto:#{@quote.customer_email}", class: "text-blue-600 hover:text-blue-800" %></p>
+          </div>
+          <div>
+            <span class="text-gray-600">Phone:</span>
+            <p class="font-medium"><%= link_to @quote.customer_phone, "tel:#{@quote.customer_phone}", class: "text-blue-600 hover:text-blue-800" %></p>
+          </div>
+        </div>
+      <% else %>
+        <div class="text-sm text-gray-600">
+          <p class="mb-2">Customer has chosen to keep their contact details private.</p>
+          <p>You can submit your bid, and the customer will review and contact you directly if interested.</p>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <div id="quote_responses">
+    <%= render "responses_section",
+      quote: @quote,
+      quote_responses: @quote_responses,
+      best_quote: @best_quote,
+      sort_by: @sort_by %>
+  </div>
+
+  <!-- Submit Bid Form for Suppliers -->
+  <div id="quote_response_form">
+    <%= render "quote_responses/form", quote: @quote, quote_response: @quote_response, sort_by: @sort_by %>
+  </div>
+</div>
